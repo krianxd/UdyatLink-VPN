@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Aplicación Android. Por ahora administra perfiles, sin túnel. Fuera de la solución para no exigir las
+       herramientas de Android al resto: se compila con publicar-android.ps1. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android36.0</TargetFramework>
+    <SupportedOSPlatformVersion>29</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FortiVpnClient.Mobile</RootNamespace>
+    <AssemblyName>FortiVpnClient.Mobile</AssemblyName>
+    <ApplicationId>org.fortivpnclient.mobile</ApplicationId>
+    <ApplicationVersion>2</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- Linker en SdkOnly: enlaza (recorta) solo el framework y conserva intactos los ensamblados de la app
+         (Core y Mobile), así los perfiles leídos por reflexión (JSON) siguen funcionando. Es la configuración
+         estándar de Release en Android y es necesaria para que las "marshal methods" registren el enlace
+         nativo→.NET: con el linker apagado la app caía al arrancar (UnsatisfiedLinkError en n_onCreate). -->
+    <AndroidLinkMode>SdkOnly</AndroidLinkMode>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <!-- Marshal methods desactivadas: su generación se volvió inestable y provocaba UnsatisfiedLinkError en
+         n_onCreate al arrancar (el enlace nativo→.NET no quedaba registrado). Sin ellas se usa el registro
+         clásico, confiable. Costo despreciable para esta app. -->
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FortiVpnClient.Core\FortiVpnClient.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Los mismos textos y listas de algoritmos que en Windows y Linux -->
+  <ItemGroup>
+    <Compile Include="..\FortiVpnClient.App\Localization\Tr.cs" Link="Shared\Tr.cs" />
+    <Compile Include="..\FortiVpnClient.App\Localization\TrEs.cs" Link="Shared\TrEs.cs" />
+    <Compile Include="..\FortiVpnClient.App\ViewModels\AlgorithmChoice.cs" Link="Shared\AlgorithmChoice.cs" />
+    <AndroidResource Include="..\..\assets\marca\android\**\*.png" Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

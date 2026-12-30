@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UdyatLink">
+  <path transform="translate(0 0) scale(1)" d="M12 0 L52 0 A12 12 0 0 1 64 12 L64 52 A12 12 0 0 1 52 64 L12 64 A12 12 0 0 1 0 52 L0 12 A12 12 0 0 1 12 0 Z" fill="#0B0F14"/>
+  <path transform="translate(5 4) scale(0.84)" d="M5 27 C17 9 45 9 59 27 C45 43 19 43 5 27 Z" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(5 4) scale(0.84)" d="M24 26 A8 8 0 1 0 40 26 A8 8 0 1 0 24 26 Z" fill="#F59E0B"/>
+  <path transform="translate(5 4) scale(0.84)" d="M31 42 L43 55 L54 55" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(0 0) scale(1)" d="M35 50 A15 15 0 1 0 65 50 A15 15 0 1 0 35 50 Z" fill="#0B0F14"/>
+  <path transform="translate(0 0) scale(1)" d="M39 50 A11 11 0 1 0 61 50 A11 11 0 1 0 39 50 Z" fill="#F59E0B"/>
+</svg>

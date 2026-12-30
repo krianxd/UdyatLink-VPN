@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Application graphique multiplateforme (Avalonia) : Linux aujourd'hui, Windows ensuite.
+       Elle tourne SANS droits et pilote le service (fortivpnd sous Linux, service Windows sous Windows). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FortiVpnClient.Desktop</RootNamespace>
+    <AssemblyName>fortivpn-gui</AssemblyName>
+    <!-- Pas de « startup hooks » (DOTNET_STARTUP_HOOKS) : aucune DLL étrangère chargée au démarrage
+         par une variable d'environnement (le service et le moteur tournent avec des droits élevés) -->
+    <StartupHookSupport>false</StartupHookSupport>
+    <Version>1.0.0</Version>
+    <Product>UdyatLink VPN</Product>
+    <Company>UDYATLINK</Company>
+    <Description>UdyatLink VPN</Description>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FortiVpnClient.Core\FortiVpnClient.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Textes FR/EN et préférences : les mêmes fichiers que l'application Windows -->
+  <ItemGroup>
+    <Compile Include="..\FortiVpnClient.App\Localization\Tr.cs" Link="Shared\Tr.cs" />
+    <Compile Include="..\FortiVpnClient.App\Localization\TrEs.cs" Link="Shared\TrEs.cs" />
+    <Compile Include="..\FortiVpnClient.App\Settings\UserSettings.cs" Link="Shared\UserSettings.cs" />
+    <Compile Include="..\FortiVpnClient.App\ViewModels\ProfileEntry.cs" Link="Shared\ProfileEntry.cs" />
+    <Compile Include="..\FortiVpnClient.App\ViewModels\AlgorithmChoice.cs" Link="Shared\AlgorithmChoice.cs" />
+    <Compile Include="..\FortiVpnClient.App\Updates\UpdateMonitor.cs" Link="Shared\UpdateMonitor.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Recursos de marca: fuente única en assets\marca (generar.ps1) -->
+    <AvaloniaResource Include="..\..\assets\marca\png\icono-app-256.png" Link="Assets\UdyatLink.png" />
+    <AvaloniaResource Include="..\..\assets\marca\png\bandeja-*.png" Link="Assets\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- wintun.dll (pilote Windows, apporté par Core) : inutile ici, le tunnel est fait par le service -->
+  <Target Name="ExcludeWintun" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'wintun.dll'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

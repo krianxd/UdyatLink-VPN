@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Service Windows (compte Système) : fait le travail qui demande les droits admin (tunnel, adaptateur,
+       routes). L'application, sans droits, le pilote par un pipe nommé local sécurisé. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FortiVpnClient.Service</RootNamespace>
+    <AssemblyName>UdyatLink.Service</AssemblyName>
+    <!-- Pas de « startup hooks » (DOTNET_STARTUP_HOOKS) : aucune DLL étrangère chargée au démarrage
+         par une variable d'environnement (le service et le moteur tournent avec des droits élevés) -->
+    <StartupHookSupport>false</StartupHookSupport>
+    <Version>1.0.0</Version>
+    <Product>UdyatLink VPN</Product>
+    <Company>UDYATLINK</Company>
+    <Description>Servicio de UdyatLink VPN</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FortiVpnClient.Core\FortiVpnClient.Core.csproj" />
+  </ItemGroup>
+
+</Project>

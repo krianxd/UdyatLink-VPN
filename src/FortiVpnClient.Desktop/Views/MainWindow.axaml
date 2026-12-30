@@ -1,0 +1,286 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:FortiVpnClient.Desktop.Localization"
+        xmlns:t="using:FortiVpnClient.Desktop.Themes"
+        xmlns:vm="using:FortiVpnClient.App.ViewModels"
+        xmlns:d="using:FortiVpnClient.Core.Diagnostics"
+        x:Class="FortiVpnClient.Desktop.Views.MainWindow"
+        Title="UdyatLink VPN" Width="1040" Height="700" MinWidth="820" MinHeight="540"
+        WindowStartupLocation="CenterScreen" Icon="/Assets/UdyatLink.png"
+        Background="{DynamicResource Blush}" Foreground="{DynamicResource Ink}">
+
+    <Window.Resources>
+        <!-- Línea del registro (páginas Diagnóstico y Registros) -->
+        <DataTemplate x:Key="LogTemplate" x:DataType="d:LogEntry">
+            <Border Classes="logrow"
+                    Classes.success="{Binding IsSuccess}" Classes.warning="{Binding IsWarning}"
+                    Classes.error="{Binding IsError}" Classes.detail="{Binding IsDetail}"
+                    Classes.info="{Binding IsInfo}" Classes.security="{Binding IsSecurity}">
+                <Grid ColumnDefinitions="Auto,Auto,Auto,*">
+                    <Panel Classes="badge" Width="14" Height="14" VerticalAlignment="Top" Margin="0,2,9,0">
+                        <Ellipse Classes="badge"/>
+                        <t:IconPath Classes="glyph glyph-info" Data="{x:Static t:Icons.Dot}"/>
+                        <t:IconPath Classes="glyph glyph-success" Data="{x:Static t:Icons.Check}"/>
+                        <t:IconPath Classes="glyph glyph-error" Data="{x:Static t:Icons.Close}"/>
+                        <t:IconPath Classes="glyph glyph-security" Data="{x:Static t:Icons.ShieldSmall}"/>
+                        <TextBlock Classes="glyph-warning" Text="!"/>
+                    </Panel>
+                    <TextBlock Grid.Column="1" Classes="logtime" Text="{Binding Time}"/>
+                    <Border Grid.Column="2" Classes="chip" IsVisible="{Binding HasProfile}">
+                        <TextBlock Text="{Binding Profile}"/>
+                    </Border>
+                    <TextBlock Grid.Column="3" Classes="logmsg" Text="{Binding Message}"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid ColumnDefinitions="232,*">
+
+        <!-- ============================================================ Menú lateral -->
+        <Border Background="{DynamicResource Sidebar}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,22,14,16">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,28" Spacing="11">
+                    <t:BrandMark Width="42" Height="42"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="AppName" FontSize="17" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="AppVersion" Classes="caption" FontSize="11"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Button x:Name="UpdatePill" Classes="pill" Margin="0,0,0,10" HorizontalAlignment="Stretch" IsVisible="False" Click="About_Click">
+                        <TextBlock x:Name="UpdatePillText"/>
+                    </Button>
+                    <RadioButton x:Name="NavAbout" Classes="nav" Tag="{x:Static t:Icons.Info}" l:L.Key="NavAbout" Click="NavAbout_Click"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <RadioButton x:Name="NavHome" Classes="nav" Tag="{x:Static t:Icons.Home}" l:L.Key="NavHome" Click="Nav_Click"/>
+                    <RadioButton x:Name="NavConnections" Classes="nav" Tag="{x:Static t:Icons.Network}" l:L.Key="NavConnections" Click="Nav_Click"/>
+                    <RadioButton x:Name="NavNew" Classes="nav" Tag="{x:Static t:Icons.Plus}" l:L.Key="NavNew" Click="NavNew_Click"/>
+                    <RadioButton x:Name="NavSettings" Classes="nav" Tag="{x:Static t:Icons.Sliders}" l:L.Key="NavSettings" Click="Nav_Click"/>
+                    <RadioButton x:Name="NavDiagnostics" Classes="nav" Tag="{x:Static t:Icons.Pulse}" l:L.Key="NavDiagnostics" Click="Nav_Click"/>
+                    <RadioButton x:Name="NavLogs" Classes="nav" Tag="{x:Static t:Icons.Document}" l:L.Key="NavLogs" Click="Nav_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Panel Grid.Column="1" Margin="30,26,30,16">
+
+            <!-- ======================================================== Inicio -->
+            <ScrollViewer x:Name="PageHome">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*" MaxWidth="340"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Classes="caption" l:L.Key="SelectedConnection" FontSize="13" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <ComboBox x:Name="ProfilePicker" Grid.Column="1" HorizontalAlignment="Stretch" FontWeight="SemiBold"
+                                  SelectionChanged="ProfilePicker_SelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ProfileEntry">
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button x:Name="AdvancedButton" Grid.Column="2" Classes="link" Margin="10,0,0,0" l:L.Key="AdvancedSettings" Click="EditProfile_Click"/>
+                    </Grid>
+
+                    <!-- Estado -->
+                    <Border Classes="card" CornerRadius="14" Padding="26,24" Margin="0,0,0,14">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Panel Width="92" Height="92">
+                                <Ellipse x:Name="StateHalo" Fill="{DynamicResource StateOff}" Opacity="0.18"/>
+                                <Ellipse x:Name="StateDot" Width="66" Height="66" Fill="{DynamicResource StateOff}"/>
+                                <t:IconPath x:Name="StateIcon" Classes="icon" Data="{x:Static t:Icons.LockOpen}" Width="26" Height="26"
+                                      Stroke="#0B0F14" StrokeThickness="2.2"/>
+                            </Panel>
+                            <StackPanel Grid.Column="1" Margin="22,0,16,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="StateTitle" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="StateSubtitle" Classes="caption" FontSize="13" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <Button x:Name="ToggleButton" Grid.Column="2" Classes="primary" VerticalAlignment="Center"
+                                    Click="Toggle_Click" MinWidth="150" FontSize="15" Padding="24,11" HorizontalContentAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <t:IconPath x:Name="ToggleIcon" Classes="icon" Data="{x:Static t:Icons.Power}" Width="15" Height="15" StrokeThickness="2.2"/>
+                                    <TextBlock x:Name="ToggleText"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- Problema: causa probable y qué hacer -->
+                    <Border x:Name="ProblemPanel" IsVisible="False" BorderThickness="1" CornerRadius="14" Padding="18,14" Margin="0,0,0,14">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <t:IconPath x:Name="ProblemIcon" Classes="icon" Width="18" Height="18" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock x:Name="ProblemTitle" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="ProblemAdvice" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource InkSoft}"/>
+                                <Button x:Name="TrustServerButton" Classes="secondary" Click="TrustServer_Click" l:L.Key="TrustServer"
+                                        HorizontalAlignment="Left" Margin="0,10,0,0" IsVisible="False"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Detalle: solo datos reales de la sesión; «-» mientras no existan -->
+                    <Border Classes="card" CornerRadius="14" Padding="26,20,14,4">
+                        <StackPanel>
+                            <TextBlock Classes="section" l:L.Key="Details" Margin="0,0,0,14"/>
+                            <UniformGrid Columns="3">
+                                <StackPanel><TextBlock Classes="caption" l:L.Key="Gateway"/><TextBlock x:Name="StatGateway" Classes="value"/></StackPanel>
+                                <StackPanel><TextBlock Classes="caption" l:L.Key="InternalIp"/><TextBlock x:Name="StatIp" Classes="value"/></StackPanel>
+                                <StackPanel><TextBlock Classes="caption" l:L.Key="Duration"/><TextBlock x:Name="StatDuration" Classes="value"/></StackPanel>
+                                <StackPanel><TextBlock Classes="caption" l:L.Key="Protocol"/><TextBlock x:Name="StatProtocol" Classes="value"/></StackPanel>
+                                <StackPanel><TextBlock Classes="caption" l:L.Key="Received"/><TextBlock x:Name="StatReceived" Classes="value"/></StackPanel>
+                                <StackPanel><TextBlock Classes="caption" l:L.Key="Sent"/><TextBlock x:Name="StatSent" Classes="value"/></StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Columns="2">
+                                <StackPanel><TextBlock Classes="caption" l:L.Key="CipherIke"/><TextBlock x:Name="StatIke" Classes="value"/></StackPanel>
+                                <StackPanel><TextBlock Classes="caption" l:L.Key="CipherEsp"/><TextBlock x:Name="StatEsp" Classes="value"/></StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ======================================================== Mis conexiones -->
+            <DockPanel x:Name="PageConnections" IsVisible="False">
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
+                    <TextBlock Classes="page" l:L.Key="NavConnections"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="ImportButton" Classes="secondary" Click="Import_Click" l:L.Key="Import" l:L.Tip="ImportTip"/>
+                        <Button x:Name="ExportButton" Classes="secondary" Click="Export_Click" l:L.Key="Export" l:L.Tip="ExportTip"/>
+                        <Button x:Name="AddButton" Classes="primary" Padding="16,8" Click="AddProfile_Click" l:L.Key="NavNew"/>
+                    </StackPanel>
+                </Grid>
+                <!-- Conexión compartida: por qué Editar y Eliminar están deshabilitados -->
+                <TextBlock x:Name="ReadOnlyNote" DockPanel.Dock="Bottom" Classes="caption" Margin="4,0,4,8" IsVisible="False"/>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,12,0,8">
+                    <Button x:Name="EditButton" Classes="secondary" Click="EditProfile_Click" l:L.Key="Edit"/>
+                    <Button x:Name="DuplicateButton" Classes="secondary" Click="DuplicateProfile_Click" l:L.Key="Duplicate" l:L.Tip="DuplicateTip"/>
+                    <Button x:Name="DeleteButton" Classes="secondary" Click="DeleteProfile_Click" l:L.Key="Delete"/>
+                </StackPanel>
+                <Border Classes="card" CornerRadius="14" Padding="12">
+                    <Panel>
+                        <TextBlock x:Name="EmptyHint" Classes="caption" FontSize="13" Margin="10" IsVisible="False" l:L.Key="EmptyHint"/>
+                        <ListBox x:Name="ProfileList" Classes="clean" Background="Transparent" SelectionChanged="ProfileList_SelectionChanged"
+                         DoubleTapped="ProfileList_DoubleTapped" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ProfileEntry">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Panel Width="34" Height="34" Margin="0,0,10,0">
+                                    <Border CornerRadius="17" Background="{DynamicResource RoseMist}">
+                                        <t:IconPath Classes="icon" Data="{x:Static t:Icons.Network}" Width="16" Height="16"/>
+                                    </Border>
+                                    <!-- Pastille : verte = connectée, orange = connexion en cours -->
+                                    <Ellipse Width="12" Height="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                             Stroke="{DynamicResource Card}" StrokeThickness="2" Fill="{DynamicResource StateOn}"
+                                             IsVisible="{Binding IsConnected}"/>
+                                    <Ellipse Width="12" Height="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                             Stroke="{DynamicResource Card}" StrokeThickness="2" Fill="{DynamicResource StateBusy}"
+                                             IsVisible="{Binding IsBusy}"/>
+                                    <!-- Connexion importée à compléter (PSK/mot de passe à saisir) -->
+                                    <Border Width="13" Height="13" CornerRadius="7" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                            Background="{DynamicResource StateBusy}" BorderBrush="{DynamicResource Card}" BorderThickness="2"
+                                            IsVisible="{Binding NeedsSecrets}">
+                                        <TextBlock Text="!" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource OnAccent}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Panel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                               Foreground="{DynamicResource Ink}"/>
+                                    <TextBlock Text="{Binding Identity}" Classes="caption" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                    </Panel>
+                </Border>
+            </DockPanel>
+
+            <!-- ======================================================== Configuración -->
+            <ScrollViewer x:Name="PageSettings" IsVisible="False">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="page" l:L.Key="NavSettings" Margin="0,0,0,4"/>
+                    <Border Classes="card" CornerRadius="14" Padding="22,18">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="section" l:L.Key="Appearance"/>
+                            <Border Classes="segments" HorizontalAlignment="Left">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="ThemeDarkButton" Classes="segment" l:L.Key="ThemeDark" Click="ThemeDark_Click"/>
+                                    <Button x:Name="ThemeLightButton" Classes="segment" l:L.Key="ThemeLight" Click="ThemeLight_Click"/>
+                                    <Button x:Name="ThemeSystemButton" Classes="segment" l:L.Key="ThemeSystem" Click="ThemeSystem_Click"/>
+                                    <Button x:Name="ThemeCustomButton" Classes="segment" l:L.Key="ThemeCustom" Click="ThemeCustom_Click"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="card" CornerRadius="14" Padding="22,18">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="section" l:L.Key="LanguageSection"/>
+                            <Border Classes="segments" HorizontalAlignment="Left">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="LangEsButton" Classes="segment" Content="Español" Click="LangEs_Click"/>
+                                    <Button x:Name="LangEnButton" Classes="segment" Content="English" Click="LangEn_Click"/>
+                                    <Button x:Name="LangFrButton" Classes="segment" Content="Français" Click="LangFr_Click"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="UpdatesCard" Classes="card" CornerRadius="14" Padding="22,18">
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="section" l:L.Key="UpdatesSection"/>
+                            <TextBlock Classes="caption" FontSize="13" l:L.Key="UpdatesBlocked"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ======================================================== Diagnóstico -->
+            <DockPanel x:Name="PageDiagnostics" IsVisible="False">
+                <TextBlock DockPanel.Dock="Top" Classes="page" l:L.Key="NavDiagnostics" Margin="0,0,0,18"/>
+                <Border DockPanel.Dock="Top" Classes="card" CornerRadius="14" Padding="22,8" Margin="0,0,0,14">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <StackPanel Margin="0,10,20,10">
+                            <TextBlock l:L.Key="Status" FontWeight="SemiBold"/>
+                            <TextBlock Classes="caption" l:L.Key="DiagStatusText"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Classes="secondary" l:L.Key="Run" Click="Status_Click"/>
+                        <StackPanel Grid.Row="1" Margin="0,10,20,10">
+                            <TextBlock l:L.Key="DiagIke" FontWeight="SemiBold"/>
+                            <TextBlock Classes="caption" l:L.Key="TestIkeTip"/>
+                        </StackPanel>
+                        <Button x:Name="TestIkeButton" Grid.Row="1" Grid.Column="1" Classes="secondary" l:L.Key="Run" Click="TestIke_Click"/>
+                        <StackPanel Grid.Row="2" Margin="0,10,20,10">
+                            <TextBlock l:L.Key="DiagTun" FontWeight="SemiBold"/>
+                            <TextBlock Classes="caption" l:L.Key="TestTunTip"/>
+                        </StackPanel>
+                        <Button x:Name="TestTunButton" Grid.Row="2" Grid.Column="1" Classes="secondary" l:L.Key="Run" Click="TestTun_Click"/>
+                    </Grid>
+                </Border>
+                <Border Classes="card" CornerRadius="14" Padding="18,16,18,12" Margin="0,0,0,8">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Classes="section" l:L.Key="DiagResults" Margin="4,0,0,8"/>
+                        <ListBox x:Name="DiagList" Classes="clean log" ItemTemplate="{StaticResource LogTemplate}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+
+            <!-- ======================================================== Registros -->
+            <DockPanel x:Name="PageLogs" IsVisible="False">
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
+                    <TextBlock Classes="page" l:L.Key="NavLogs"/>
+                    <Button Grid.Column="1" Classes="secondary" l:L.Key="Clear" l:L.Tip="ClearTip" Click="ClearLog_Click"/>
+                </Grid>
+                <Border Classes="card" CornerRadius="14" Padding="14" Margin="0,0,0,8">
+                    <ListBox x:Name="LogList" Classes="clean log" ItemTemplate="{StaticResource LogTemplate}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                </Border>
+            </DockPanel>
+        </Panel>
+    </Grid>
+</Window>

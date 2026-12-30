@@ -1,0 +1,517 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:FortiVpnClient.Desktop.Themes">
+
+    <!-- Textes -->
+    <Style Selector="TextBlock.caption">
+        <Setter Property="Foreground" Value="{DynamicResource InkSoft}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.section">
+        <Setter Property="Foreground" Value="{DynamicResource RoseDeep}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="LetterSpacing" Value="1"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+        <Setter Property="Margin" Value="0,14,0,6"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    </Style>
+    <Style Selector="TextBlock.hint">
+        <Setter Property="Margin" Value="2,5,0,0"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="Foreground" Value="{DynamicResource InkSoft}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style Selector="TextBlock.page">
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.value">
+        <Setter Property="FontSize" Value="14.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,3,12,16"/>
+    </Style>
+
+    <!-- Opción del menú lateral: Tag = icono -->
+    <Style Selector="RadioButton.nav">
+        <Setter Property="GroupName" Value="Menu"/>
+        <Setter Property="Foreground" Value="{DynamicResource InkSoft}"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="FocusAdorner" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <ControlTemplate TargetType="RadioButton">
+                <Border x:Name="Bd" CornerRadius="10" Background="Transparent" Padding="0,9" BorderThickness="1" BorderBrush="Transparent">
+                    <StackPanel Orientation="Horizontal">
+                        <Border x:Name="Bar" Width="3" Height="18" CornerRadius="2" Margin="0,0,11,0"/>
+                        <t:IconPath x:Name="Glyph" Classes="icon" Data="{TemplateBinding Tag}" Width="16" Height="16" Margin="0,0,12,0"
+                                    Stroke="{TemplateBinding Foreground}"/>
+                        <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="RadioButton.nav /template/ Path#Glyph">
+        <Setter Property="Stroke" Value="{DynamicResource InkSoft}"/>
+    </Style>
+    <Style Selector="RadioButton.nav:checked /template/ Path#Glyph">
+        <Setter Property="Stroke" Value="{DynamicResource Accent2}"/>
+    </Style>
+    <Style Selector="RadioButton.nav:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    </Style>
+    <Style Selector="RadioButton.nav:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="{DynamicResource ItemHover}"/>
+    </Style>
+    <Style Selector="RadioButton.nav:checked">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="RadioButton.nav:checked /template/ Border#Bd">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+    </Style>
+    <Style Selector="RadioButton.nav:checked /template/ Border#Bar">
+        <Setter Property="Background" Value="{DynamicResource Accent2}"/>
+    </Style>
+    <Style Selector="RadioButton.nav:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{DynamicResource Accent2}"/>
+    </Style>
+    <Style Selector="RadioButton.nav:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource Disabled}"/>
+    </Style>
+
+    <!-- Icônes : traits -->
+    <Style Selector="Path.icon">
+        <Setter Property="Stroke" Value="{DynamicResource RoseDark}"/>
+        <Setter Property="StrokeThickness" Value="1.8"/>
+        <Setter Property="StrokeLineCap" Value="Round"/>
+        <Setter Property="StrokeJoin" Value="Round"/>
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Width" Value="14"/>
+        <Setter Property="Height" Value="14"/>
+    </Style>
+    <Style Selector="Button Path.icon">
+        <Setter Property="Stroke" Value="{Binding $parent[Button].Foreground}"/>
+    </Style>
+
+    <!-- Cartes -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource Card}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="22"/>
+    </Style>
+
+    <!-- Bouton principal : dégradé d'accent -->
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{DynamicResource RoseGradient}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Padding" Value="24,10"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseDark}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseDeep}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+    </Style>
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource Disabled}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+    </Style>
+
+    <!-- Bouton secondaire : contour -->
+    <Style Selector="Button.secondary">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="Foreground" Value="{DynamicResource RoseDeep}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseMist}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource RoseLight}"/>
+        <Setter Property="Foreground" Value="{DynamicResource RoseDeep}"/>
+    </Style>
+    <Style Selector="Button.secondary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseLight}"/>
+        <Setter Property="Foreground" Value="{DynamicResource RoseDeep}"/>
+    </Style>
+    <Style Selector="Button.secondary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Disabled}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
+    </Style>
+
+    <!-- Bouton icône (+) et liens du journal -->
+    <Style Selector="Button.icon, Button.link">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource RoseDark}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.icon">
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.link">
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="FontSize" Value="12.5"/>
+    </Style>
+    <Style Selector="Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseMist}"/>
+        <Setter Property="Foreground" Value="{DynamicResource RoseDeep}"/>
+    </Style>
+    <Style Selector="Button.icon:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.link:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseLight}"/>
+    </Style>
+    <Style Selector="Button.icon:disabled /template/ ContentPresenter#PART_ContentPresenter, Button.link:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource Disabled}"/>
+    </Style>
+
+    <!-- Pastille d'accent cliquable (mise à jour disponible) -->
+    <Style Selector="Button.pill">
+        <Setter Property="Background" Value="{DynamicResource RoseGradient}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="13"/>
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseDark}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+    </Style>
+    <Style Selector="Button.pill:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseDeep}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+    </Style>
+
+    <!-- Case à cocher aux couleurs du thème -->
+    <Style Selector="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="CheckBox /template/ ContentPresenter#PART_ContentPresenter, CheckBox:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    </Style>
+    <Style Selector="CheckBox /template/ Border#NormalRectangle">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource InkSoft}"/>
+    </Style>
+    <Style Selector="CheckBox:pointerover /template/ Border#NormalRectangle">
+        <Setter Property="Background" Value="{DynamicResource RoseMist}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Rose}"/>
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Border#NormalRectangle, CheckBox:checked:pointerover /template/ Border#NormalRectangle">
+        <Setter Property="Background" Value="{DynamicResource Rose}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Rose}"/>
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Path#CheckGlyph, CheckBox:checked:pointerover /template/ Path#CheckGlyph">
+        <Setter Property="Fill" Value="{DynamicResource OnAccent}"/>
+    </Style>
+
+    <!-- Segments (FR/EN, UDP/TCP/Auto) : l'actif reçoit la classe « on » -->
+    <Style Selector="Button.segment">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource InkSoft}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="12,4"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.segment:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseMist}"/>
+        <Setter Property="Foreground" Value="{DynamicResource RoseDeep}"/>
+    </Style>
+    <Style Selector="Button.segment.on /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource Rose}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+    </Style>
+    <Style Selector="Border.segments">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="2"/>
+    </Style>
+
+    <!-- Pastilles de thème -->
+    <Style Selector="Button.swatch">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="13" Padding="2">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="10"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.swatch.on">
+        <Setter Property="BorderBrush" Value="{DynamicResource Rose}"/>
+    </Style>
+
+    <!-- Pastilles de la fenêtre « Couleurs » : la choisie est entourée de la couleur du texte -->
+    <Style Selector="Button.colorchip">
+        <Setter Property="Width" Value="30"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="Margin" Value="0,0,6,6"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="15" Padding="2" Background="Transparent">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="11"
+                            BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.colorchip.on">
+        <Setter Property="BorderBrush" Value="{DynamicResource Ink}"/>
+    </Style>
+
+    <!-- Zones de saisie -->
+    <Style Selector="TextBox">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="FontSize" Value="13.5"/>
+    </Style>
+    <Style Selector="TextBox /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
+    </Style>
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource RoseLight}"/>
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Rose}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+    </Style>
+    <Style Selector="TextBox:focus">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    </Style>
+
+    <!-- Listes déroulantes (choix des algorithmes) : même look que les zones de saisie -->
+    <Style Selector="ComboBox">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="ComboBox:pointerover /template/ Border#Background">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource RoseLight}"/>
+    </Style>
+    <Style Selector="ComboBox:focus /template/ Border#Background, ComboBox:dropdownopen /template/ Border#Background">
+        <Setter Property="BorderBrush" Value="{DynamicResource Rose}"/>
+    </Style>
+    <Style Selector="ComboBox:disabled /template/ Border#Background">
+        <Setter Property="Background" Value="{DynamicResource RoseMist}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
+    </Style>
+    <Style Selector="ComboBox:disabled /template/ ContentControl#ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource InkSoft}"/>
+    </Style>
+    <Style Selector="ComboBox /template/ Border#PopupBorder">
+        <Setter Property="Background" Value="{DynamicResource Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
+        <Setter Property="CornerRadius" Value="10"/>
+    </Style>
+    <Style Selector="ComboBoxItem">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource ItemHover}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    </Style>
+    <Style Selector="ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseMist}"/>
+        <Setter Property="Foreground" Value="{DynamicResource RoseDeep}"/>
+    </Style>
+
+    <!-- Listes sans fond (connexions, journal) -->
+    <Style Selector="ListBox.clean">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="ListBox.clean ListBoxItem">
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Margin" Value="0,2"/>
+        <Setter Property="Padding" Value="10,9"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="ListBox.clean ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource ItemHover}"/>
+    </Style>
+    <Style Selector="ListBox.clean ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RoseMist}"/>
+    </Style>
+    <!-- Journal : une ligne = pastille colorée selon le type, heure, étiquette de connexion, message -->
+    <Style Selector="Border.logrow">
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="BorderThickness" Value="3,0,0,0"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+    <Style Selector="Border.logrow.warning">
+        <Setter Property="Background" Value="{DynamicResource WarnBack}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource WarnBorder}"/>
+    </Style>
+    <Style Selector="Border.logrow.error, Border.logrow.security">
+        <Setter Property="Background" Value="{DynamicResource ErrorBack}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorder}"/>
+    </Style>
+    <Style Selector="Border.logrow Ellipse.badge">
+        <Setter Property="Fill" Value="{DynamicResource RoseMist}"/>
+    </Style>
+    <Style Selector="Border.logrow.success Ellipse.badge">
+        <Setter Property="Fill" Value="{DynamicResource StateOn}"/>
+    </Style>
+    <Style Selector="Border.logrow.warning Ellipse.badge">
+        <Setter Property="Fill" Value="{DynamicResource WarnBorder}"/>
+    </Style>
+    <Style Selector="Border.logrow.error Ellipse.badge, Border.logrow.security Ellipse.badge">
+        <Setter Property="Fill" Value="{DynamicResource ErrorBorder}"/>
+    </Style>
+    <Style Selector="Border.logrow.detail Ellipse.badge">
+        <Setter Property="Fill" Value="Transparent"/>
+    </Style>
+    <Style Selector="Border.logrow Path.glyph">
+        <Setter Property="IsVisible" Value="False"/>
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Width" Value="7"/>
+        <Setter Property="Height" Value="7"/>
+        <Setter Property="Stroke" Value="White"/>
+        <Setter Property="StrokeThickness" Value="2.2"/>
+        <Setter Property="StrokeLineCap" Value="Round"/>
+        <Setter Property="StrokeJoin" Value="Round"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.logrow Path.glyph-info">
+        <Setter Property="Width" Value="5"/>
+        <Setter Property="Height" Value="5"/>
+        <Setter Property="Stroke" Value="{x:Null}"/>
+        <Setter Property="Fill" Value="{DynamicResource Rose}"/>
+    </Style>
+    <Style Selector="Border.logrow.info Path.glyph-info">
+        <Setter Property="IsVisible" Value="True"/>
+    </Style>
+    <Style Selector="Border.logrow.detail Path.glyph-info">
+        <Setter Property="IsVisible" Value="True"/>
+        <Setter Property="Width" Value="4"/>
+        <Setter Property="Height" Value="4"/>
+        <Setter Property="Fill" Value="{DynamicResource Disabled}"/>
+    </Style>
+    <Style Selector="Border.logrow.success Path.glyph-success">
+        <Setter Property="IsVisible" Value="True"/>
+    </Style>
+    <Style Selector="Border.logrow.error Path.glyph-error">
+        <Setter Property="IsVisible" Value="True"/>
+        <Setter Property="Width" Value="6"/>
+        <Setter Property="Height" Value="6"/>
+    </Style>
+    <!-- Alerte de sécurité : bouclier (sinon identique à une erreur) -->
+    <Style Selector="Border.logrow.security Path.glyph-security">
+        <Setter Property="IsVisible" Value="True"/>
+    </Style>
+    <Style Selector="Border.logrow TextBlock.glyph-warning">
+        <Setter Property="IsVisible" Value="False"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="9.5"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.logrow.warning TextBlock.glyph-warning">
+        <Setter Property="IsVisible" Value="True"/>
+    </Style>
+    <Style Selector="Border.logrow TextBlock.logtime">
+        <Setter Property="FontFamily" Value="Cascadia Mono, DejaVu Sans Mono, Ubuntu Mono, Liberation Mono, monospace"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="Foreground" Value="{DynamicResource InkSoft}"/>
+        <Setter Property="Margin" Value="0,2,10,0"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+    </Style>
+    <Style Selector="Border.logrow.detail TextBlock.logtime">
+        <Setter Property="Opacity" Value="0"/>
+    </Style>
+    <Style Selector="Border.logrow Border.chip">
+        <Setter Property="CornerRadius" Value="5"/>
+        <Setter Property="Padding" Value="6,0,6,1"/>
+        <Setter Property="Margin" Value="0,2,8,0"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Background" Value="{DynamicResource RoseMist}"/>
+    </Style>
+    <Style Selector="Border.logrow Border.chip > TextBlock">
+        <Setter Property="FontSize" Value="10.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource RoseDeep}"/>
+    </Style>
+    <Style Selector="Border.logrow TextBlock.logmsg">
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="Margin" Value="0,2,0,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    </Style>
+    <Style Selector="Border.logrow.success TextBlock.logmsg, Border.logrow.error TextBlock.logmsg, Border.logrow.security TextBlock.logmsg">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Border.logrow.detail TextBlock.logmsg">
+        <Setter Property="Foreground" Value="{DynamicResource InkSoft}"/>
+        <Setter Property="FontSize" Value="11.5"/>
+    </Style>
+
+    <Style Selector="ListBox.log ListBoxItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Padding" Value="0,1"/>
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+    </Style>
+</Styles>

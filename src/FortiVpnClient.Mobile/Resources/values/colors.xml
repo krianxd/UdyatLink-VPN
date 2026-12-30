@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores de marca UdyatLink (claro). El modo oscuro está en values-night. -->
+<resources>
+  <color name="fondo">#F5F7FA</color>
+  <color name="acento">#D4AF37</color>
+  <color name="sobre_acento">#0B0F14</color>
+  <color name="teal">#00776F</color>
+  <color name="texto">#101820</color>
+  <color name="texto_suave">#566172</color>
+  <color name="tarjeta">#FFFFFF</color>
+  <color name="borde">#D9DFE7</color>
+</resources>

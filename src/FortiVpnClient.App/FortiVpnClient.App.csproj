@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Application WPF : interface uniquement. Toute la logique VPN est dans FortiVpnClient.Core. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FortiVpnClient.App</RootNamespace>
+    <AssemblyName>UdyatLink</AssemblyName>
+    <!-- Pas de « startup hooks » (DOTNET_STARTUP_HOOKS) : aucune DLL étrangère chargée au démarrage
+         par une variable d'environnement (le service et le moteur tournent avec des droits élevés) -->
+    <StartupHookSupport>false</StartupHookSupport>
+
+    <!-- Manifeste : sans droits admin (le service, ou le mode portable, s'occupe de l'élévation) -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\marca\windows\UdyatLink.ico</ApplicationIcon>
+    <!-- NotifyIcon (icône près de l'horloge) vient de Windows Forms, inclus dans .NET : aucun paquet -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WFAC010 (WFO0003 depuis .NET 10) vise les applis Windows Forms ; ici l'interface est WPF, dont le réglage haute résolution
+         se fait bien dans le manifeste -->
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+
+    <!-- Informations visibles dans les propriétés du fichier -->
+    <Version>1.0.0</Version>
+    <Product>UdyatLink VPN</Product>
+    <Company>UDYATLINK</Company>
+    <Description>UdyatLink VPN</Description>
+    <Copyright>Licencia MIT. Basado en FortiVpnClient</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Recursos de marca: fuente única en assets\marca (generar.ps1) -->
+    <Resource Include="..\..\assets\marca\windows\*.ico" Link="Assets\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Windows Forms ne sert qu'à l'icône près de l'horloge : pas de using global (conflits avec WPF) -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FortiVpnClient.Core\FortiVpnClient.Core.csproj" />
+  </ItemGroup>
+
+  <!-- État du service Windows (lecture seule, sans droits) : relance de l'application après une mise à jour -->
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>
